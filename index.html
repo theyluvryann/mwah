@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1a);
+    color:#f5f5f5;
+    overflow:hidden;
+}
+
+/* PAGE SYSTEM */
+.page{
+    display:none;
+    height:100vh;
+    width:100vw;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:25px;
+    animation:fadeIn 0.8s ease;
+}
+
+.active{ display:flex; }
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TEXT */
+.typing{
+    border-right:2px solid rgba(255,255,255,0.7);
+    white-space:pre-wrap;
+    overflow:hidden;
+    font-size:18px;
+    max-width:650px;
+    line-height:1.6;
+}
+
+/* BUTTONS */
+button{
+    margin-top:25px;
+    padding:12px 22px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(145deg,#ffffff,#dcdcdc);
+    color:black;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.15s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+button:active{
+    transform:scale(0.92);
+}
+
+/* SOFT GLOW BACKGROUND ORB */
+.glow{
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:rgba(255,255,255,0.05);
+    filter:blur(80px);
+    border-radius:50%;
+    top:10%;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* ================= KITTEN ================= */
+
+.scene{
+    position:relative;
+    height:220px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* kitten container */
+.kitten{
+    position:absolute;
+    left:-200px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:walk 4s ease forwards;
+}
+
+/* head */
+.head{
+    width:70px;
+    height:60px;
+    background:#f2c9a0;
+    border-radius:50%;
+    position:relative;
+    box-shadow:0 0 20px rgba(255,255,255,0.1);
+}
+
+/* ears */
+.ear{
+    width:18px;
+    height:18px;
+    background:#f2c9a0;
+    position:absolute;
+    top:-8px;
+    transform:rotate(45deg);
+}
+
+.ear.left{ left:6px; }
+.ear.right{ right:6px; }
+
+/* eyes */
+.eye{
+    width:6px;
+    height:6px;
+    background:#000;
+    border-radius:50%;
+    position:absolute;
+    top:25px;
+}
+
+.eye.left{ left:18px; }
+.eye.right{ right:18px; }
+
+/* mouth */
+.mouth{
+    width:10px;
+    height:6px;
+    border-bottom:2px solid #000;
+    border-radius:50%;
+    position:absolute;
+    top:38px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+/* body */
+.body{
+    width:85px;
+    height:75px;
+    background:#e8b98b;
+    border-radius:40px;
+    margin-top:-8px;
+    box-shadow:0 0 25px rgba(255,255,255,0.05);
+}
+
+/* arms holding heart */
+.arms{
+    position:absolute;
+    top:85px;
+}
+
+/* heart */
+.heart{
+    font-size:26px;
+    opacity:0;
+    animation:heartIn 1s ease forwards;
+    animation-delay:3.5s;
+    filter:drop-shadow(0 0 10px rgba(255,105,180,0.6));
+}
+
+/* walk in */
+@keyframes walk{
+    0%{ left:-200px; }
+    70%{ left:50%; transform:translateX(-50%); }
+    100%{ left:50%; transform:translateX(-50%); }
+}
+
+/* heart pop */
+@keyframes heartIn{
+    from{opacity:0; transform:scale(0.5);}
+    to{opacity:1; transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<!-- PAGE 0 -->
+<div class="page active" id="page0">
+
+    <div class="scene">
+        <div class="kitten">
+            <div class="head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+
+            <div class="body"></div>
+
+            <div class="arms">
+                <div class="heart">💗</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="typing" id="intro"></div>
+
+    <button onclick="next(0)">continue</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+<h2 class="typing" id="h1"></h2>
+<div class="typing" id="t1"></div>
+<button onclick="next(1)">please read this</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2 class="typing" id="h2"></h2>
+<div class="typing" id="t2"></div>
+<button onclick="next(2)">last page</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h2 class="typing" id="h3"></h2>
+<div class="typing" id="t3"></div>
+<button onclick="next(3)">thank you for reading</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+
+<div class="scene">
+    <div class="kitten" style="left:0; animation:none;">
+        <div class="head">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="mouth"></div>
+        </div>
+        <div class="body"></div>
+        <div class="arms"><div class="heart">💗</div></div>
+    </div>
+</div>
+
+<div class="typing" id="final"></div>
+
+</div>
+
+<script>
+
+function show(n){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+}
+
+/* typing */
+function type(id,text,speed=30){
+    let i=0;
+    let el=document.getElementById(id);
+    el.innerHTML="";
+
+    function run(){
+        if(i<text.length){
+            el.innerHTML+=text[i];
+            i++;
+            setTimeout(run,speed);
+        }
+    }
+    run();
+}
+
+/* navigation */
+function next(n){
+    show(n+1);
+}
+
+/* INTRO */
+type("intro","im sorryy my love ☹️\nI made this for you...",40);
+
+/* PAGE 1 */
+setTimeout(()=>{
+type("h1","i owe u an apology",40);
+},800);
+
+setTimeout(()=>{
+type("t1",
+`So it’s pretty obvious things between us haven’t been good lately.
+The vibe feels off again, and it hurts me.
+
+I’ll admit I played a part in that.
+
+When you said “you making me feel unloved”, it hit me hard.
+Not because you were wrong, but because I never wanted that.
+
+I shut down instead of handling it properly.
+
+You didn’t deserve that from me.
+And I’m really sorry.`,25);
+},1300);
+
+/* PAGE 2 */
+setTimeout(()=>{
+type("h2","this isnt just words",40);
+},2200);
+
+setTimeout(()=>{
+type("t2",
+`I’m still learning how to love properly and show affection the right way.
+
+We’re both still figuring this out.
+
+That doesn’t excuse anything — it just means I need to grow.
+
+I’m learning how to communicate better.
+How to not shut down.
+How to be present for you.
+
+And I care about us enough to try.`,25);
+},2700);
+
+/* PAGE 3 */
+setTimeout(()=>{
+type("h3","last words",40);
+},3500);
+
+setTimeout(()=>{
+type("t3",
+`I don’t expect perfection or instant fixes.
+
+I just wanted to take responsibility properly.
+
+I care about us.
+And I want to grow with you.`,25);
+},4000);
+
+/* FINAL */
+setTimeout(()=>{
+type("final","I’m sorry.\nThat’s all I needed to say.",35);
+},4700);
+
+</script>
+
+</body>
+</html>
